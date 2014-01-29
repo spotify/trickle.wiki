@@ -41,7 +41,7 @@ The following diagram shows a Trickle Graph, where the colour of a node indicate
 
 # Constructing a Graph
 
-At each step when building a Trickle Graph, you've got a complete graph, and you build up the final Graph incrementally, by adding new sink nodes. To construct the Graph in the diagram in the [Concepts](#Concepts) section, you could do this, ignoring all types:
+At each step when building a Trickle Graph, you've got a complete graph, and you build up the final Graph incrementally, by adding new sink nodes. To construct the Graph in the diagram in the [Concepts](#concepts) section, you could do this, ignoring all types:
 
 ```java
   Graph<T> g1 = Trickle.call(function1).with(INPUT_A);
