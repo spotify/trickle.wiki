@@ -1,6 +1,6 @@
 # What is Trickle?
 
-Trickle is syntactic sugar on top of ListenableFutures. Its objective is to make it easier to understand code that implements non-trivial asynchronous call graphs. A typical example of when it is useful in a Spotify context is a search view, where you need to make the following calls:
+Trickle is syntactic sugar on top of [ListenableFutures](https://code.google.com/p/guava-libraries/wiki/ListenableFutureExplained). Its objective is to make it easier to understand code that implements non-trivial asynchronous call graphs. A typical example of when it is useful in a Spotify context is a search view, where you need to make the following calls:
 
 1. Find out which tracks match a certain search query.
 1. Based on the search results, fetch data such as album covers, composers, artists, etc., about each track.
@@ -11,7 +11,7 @@ Doing this synchronously is easy, but asynchronously using raw ListenableFutures
 
 ## Key design objectives
 * Improve readability of code making nested asynchronous calls, in particular with regard to making the relationships between different calls clearer.
-* Type-safety.
+* Type-safety and IDE-friendliness.
 * Great error handling - ensure errors are always reported to the caller, unless explicitly configured to be hidden.
 * Making the fact that the business logic is executed in a concurrent context as hidden as possible. This means that 
  a) application code shouldn't be able to interrupt the concurrent flow (so inputs should never be futures - application code should only be invoked when results are ready), and
