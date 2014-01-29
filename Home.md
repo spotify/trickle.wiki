@@ -25,19 +25,19 @@ The following diagram shows a Trickle Graph, where the colour of a node indicate
 
 * **Graph**: Trickle allows you to connect a set of calls into a graph. Graphs in Trickle have the following characteristics:
  - They are [directed and acyclic](http://en.wikipedia.org/wiki/Directed_acyclic_graph).
- - They can have any number of named input parameters.
- - They have a single sink that returns the result of invoking the Graph. A sink in Trickle is a node whose output no other nodes need as inputs, and which no other nodes need to be executed after.
+ - They can have any number of input parameters.
+ - They have a single sink that returns the result of invoking the Graph. A sink in Trickle is a node whose output no other nodes need as parameters, and which no other nodes need to be executed after.
  - Edges are either parameter dependencies (in the diagram, the function in node 2 uses the result of node 1), or time dependencies (node 4 doesn't need the result of node 3, but needs to happen afterwards).
-* **Node**: there are three kinds of nodes in Trickle - graph parameters, inner nodes and the single sink node. 
- - Graph parameters are values that can vary with each graph execution. Before executing a Graph, all its input parameters need to have been bound to an explicit value or a Future value using the ```bind()``` method.
- - Inner nodes and the sink contain Functions that are executed with the inputs defined when connecting the node to the Graph. It is possible to execute the same exact Function in different Nodes in the same Graph.
- - Node inputs are defined using the ```with()``` method. An input is either a Name for a graph parameter or a previously defined Graph.
- - Predecessors are defined using the ```after()``` method. A predecessor is a graph that needs to be completed before the Function in this node can be invoked. The difference between a predecessor and an input is that we don't care about the value of the predecessor, so it's not going to be passed as a parameter to the function.
- - A fallback can be defined using the ```fallback()``` method. This fallback will get invoked in case of an exception and returns a fallback value to use instead.
+* **Node**: there are three kinds of nodes in Trickle - inputs, inner nodes and the single sink node. 
+ - Inputs are placeholders for values that can vary with each graph execution. Before executing a Graph, all its inputs need to have been bound to an explicit value or a Future for a value using the ```bind()``` method.
+ - Inner nodes and the sink contain Functions that are executed with the parameters defined when connecting the node to the Graph. It is possible to execute the same exact Function in different Nodes in the same Graph.
+ - Node parameters are bound using the ```with()``` method. A parameter is either an Input or a previously defined Graph.
+ - Predecessors are defined using the ```after()``` method. A predecessor is a graph that needs to be completed before the Function in this node can be invoked. The difference between a predecessor and a parameter is that we don't care about the value of the predecessor, so it's not going to be passed to the function.
+ - A fallback can be defined using the ```fallback()``` method. This fallback will get invoked in case of an exception and returns a future to a value to use instead.
  - Nodes can be assigned a name using the ```named()``` method. This is just for debugging your graph.
  - The sink node is special in that it defines the output of the Graph, and is also the node that downstream nodes get connected to when a dependency is established.
 * **Function**: A function takes some parameters and returns a future to a result. Note that Trickle Functions are not pure functions, and thus not required to be side-effect-free. When a function is wired into a Graph, a Node is created.
-* **Graph Parameter/Name**: call graphs are often quite static, just like the code in a regular method. But there are usually some inputs to the graph that need to vary from invocation to invocation. These are parameters that you can Name and have to bind to concrete values before invoking a graph.
+* **Input**: call graphs are often quite static, just like the code in a regular method. But there are usually some inputs to the graph that need to vary from invocation to invocation. These are parameters that you can name and that you have to bind to concrete values before invoking a graph.
 
 # Constructing a Graph
 
