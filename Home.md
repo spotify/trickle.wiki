@@ -19,7 +19,7 @@ Key design objectives:
 
 # Concepts
 
-The following diagram shows a Trickle Graph:
+The following diagram shows a Trickle Graph, where the colour of a node indicates which function is executed in it.
 
 ![A Trickle Graph](/spotify/trickle/raw/master/src/docs/images/concepts.png)
 
