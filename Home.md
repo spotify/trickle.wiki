@@ -14,8 +14,8 @@ Doing this synchronously is easy, but asynchronously using raw ListenableFutures
 * Type-safety and IDE-friendliness.
 * Great error handling - ensure errors are always reported to the caller, unless explicitly configured to be hidden.
 * Making the fact that the business logic is executed in a concurrent context as hidden as possible. This means that 
- a) application code shouldn't be able to interrupt the concurrent flow (so inputs should never be futures - application code should only be invoked when results are ready), and
- b) it's important to move as many as possible of the hard concurrency problems into the framework rather than solve them in application code.
+ 1. application code shouldn't be able to interrupt the concurrent flow (so inputs should never be futures - application code should only be invoked when results are ready), and
+ 1. it's important to move as many as possible of the hard concurrency problems into the framework rather than solve them in application code.
 
 # Concepts
 
