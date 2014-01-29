@@ -21,7 +21,7 @@ Key design objectives:
 
 The following diagram shows a Trickle Graph:
 
-![A Trickle Graph](/step/trickle/raw/master/src/docs/images/concepts.png)
+![A Trickle Graph](/spotify/trickle/raw/master/src/docs/images/concepts.png)
 
 * Graph: Trickle allows you to connect a set of calls into a graph. Graphs in Trickle have the following characteristics:
  - They are [directed and acyclic](http://en.wikipedia.org/wiki/Directed_acyclic_graph).
