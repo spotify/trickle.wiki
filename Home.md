@@ -9,7 +9,7 @@ Trickle is syntactic sugar on top of ListenableFutures. Its objective is to make
 
 Doing this synchronously is easy, but asynchronously using raw ListenableFutures it gets a lot harder. Trickle makes it more pleasant. 
 
-Key design objectives:
+## Key design objectives
 * Improve readability of code making nested asynchronous calls, in particular with regard to making the relationships between different calls clearer.
 * Type-safety.
 * Great error handling - ensure errors are always reported to the caller, unless explicitly configured to be hidden.
@@ -23,20 +23,20 @@ The following diagram shows a Trickle Graph, where the colour of a node indicate
 
 ![A Trickle Graph](/spotify/trickle/raw/master/src/docs/images/concepts.png)
 
-* Graph: Trickle allows you to connect a set of calls into a graph. Graphs in Trickle have the following characteristics:
+* **Graph**: Trickle allows you to connect a set of calls into a graph. Graphs in Trickle have the following characteristics:
  - They are [directed and acyclic](http://en.wikipedia.org/wiki/Directed_acyclic_graph).
  - They can have any number of named input parameters.
  - They have a single sink that returns the result of invoking the Graph. A sink in Trickle is a node whose output no other nodes need as inputs, and which no other nodes need to be executed after.
  - Edges are either parameter dependencies (the function in node B uses the result of node A), or time dependencies (node B doesn't need the result of node A, but needs to happen afterwards).
-* Node: there are three kinds of nodes in Trickle - graph parameters, which are values that can vary with each graph execution, inner nodes and the single sink node. 
+* **Node**: there are three kinds of nodes in Trickle - graph parameters, which are values that can vary with each graph execution, inner nodes and the single sink node. 
  - Inner nodes and the sink contain Functions that are executed with the inputs defined when connecting the node to the Graph. It is possible to execute the same exact Function in different Nodes in the same Graph.
  - Node inputs are defined using the ```with()``` method. An input is either a Name for a graph parameter or a previously defined Graph.
  - Predecessors are defined using the ```after()``` method. A predecessor is a graph that needs to be completed before the Function in this node can be invoked. The difference between a predecessor and an input is that we don't care about the value of the predecessor, so it's not going to be passed as a parameter to the function.
  - A fallback can be defined using the ```fallback()``` method. This fallback will get invoked in case of an exception and returns a fallback value to use instead.
  - Nodes can be assigned a name using the ```named()``` method. This is just for debugging your graph.
  - The sink node is special in that it defines the output of the Graph, and is also the node that downstream nodes get connected to when a dependency is established.
-* Func: A func(tion) takes some parameters and returns a future to a result. Note that Trickle Functions are not pure functions, and thus not required to be side-effect-free. When a function is wired into a Graph, a Node is created.
-* Graph Parameter/Name: call graphs are often quite static, just like the code in a regular method. But there are usually some inputs to the graph that need to vary from invocation to invocation. These are parameters that you can Name and have to bind to concrete values before invoking a graph.
+* **Function**: A function takes some parameters and returns a future to a result. Note that Trickle Functions are not pure functions, and thus not required to be side-effect-free. When a function is wired into a Graph, a Node is created.
+* **Graph Parameter/Name**: call graphs are often quite static, just like the code in a regular method. But there are usually some inputs to the graph that need to vary from invocation to invocation. These are parameters that you can Name and have to bind to concrete values before invoking a graph.
 
 # Constructing a Graph
 
