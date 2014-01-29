@@ -36,7 +36,7 @@ The following diagram shows a Trickle Graph, where the colour of a node indicate
  - a name using the ```named()``` method. This is just for debugging your graph.
 * Name: call graphs are often quite static, just like the code in a regular method. But there are usually some inputs to the graph that need to vary from invocation to invocation. These are parameters that you can Name and have to bind to concrete values before invoking a graph.
 
-For examples, see [Examples.java](/step/trickle/blob/master/src/examples/java/com/spotify/trickle/example/Examples.java).
+For examples, see [Examples.java](/spotify/trickle/blob/master/src/examples/java/com/spotify/trickle/example/Examples.java).
 
 Other options that can help you simplify writing asynchronous code in Java that we know of and like are:
 
