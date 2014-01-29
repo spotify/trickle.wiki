@@ -33,6 +33,10 @@ class AsyncThing {
 ```
 
 
+## Limit Side-Effects
+
+TODO, but this is a best practice for any concurrent programming.
+
 # Candidates
 
 This section describes Trickle usage patterns that have been suggested as useful, but which we don't yet feel we understand well enough to say if and when they are useful.
