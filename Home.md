@@ -27,7 +27,7 @@ The following diagram shows a Trickle Graph, where the colour of a node indicate
  - They are [directed and acyclic](http://en.wikipedia.org/wiki/Directed_acyclic_graph).
  - They can have any number of named input parameters.
  - They have a single sink that returns the result of invoking the Graph. A sink in Trickle is a node whose output no other nodes need as inputs, and which no other nodes need to be executed after.
- - Edges are either parameter dependencies (the function in node B uses the result of node A), or time dependencies (node B doesn't need the result of node A, but needs to happen afterwards).
+ - Edges are either parameter dependencies (in the diagram, the function in node 2 uses the result of node 1), or time dependencies (node 4 doesn't need the result of node 3, but needs to happen afterwards).
 * **Node**: there are three kinds of nodes in Trickle - graph parameters, which are values that can vary with each graph execution, inner nodes and the single sink node. 
  - Inner nodes and the sink contain Functions that are executed with the inputs defined when connecting the node to the Graph. It is possible to execute the same exact Function in different Nodes in the same Graph.
  - Node inputs are defined using the ```with()``` method. An input is either a Name for a graph parameter or a previously defined Graph.
