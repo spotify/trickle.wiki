@@ -13,9 +13,9 @@ Doing this synchronously is easy, but asynchronously using raw ListenableFutures
 * Improve readability of code making nested asynchronous calls, in particular with regard to making the relationships between different calls clearer.
 * Type-safety and IDE-friendliness.
 * Great error handling - ensure errors are always reported to the caller, unless explicitly configured to be hidden.
-* Making the fact that the business logic is executed in a concurrent context as hidden as possible. This means that 
- 1. application code shouldn't be able to interrupt the concurrent flow (so inputs should never be futures - application code should only be invoked when results are ready), and
- 1. it's important to move as many as possible of the hard concurrency problems into the framework rather than solve them in application code.
+* Making the fact that the business logic is executed in a concurrent context as hidden as possible. This means that: 
+ 1. Application code shouldn't be able to interrupt the concurrent flow (so inputs should never be futures - application code should only be invoked when results are ready).
+ 1. It's important to move as many as possible of the hard concurrency problems into the framework rather than solve them in application code.
 
 # Concepts
 
@@ -26,13 +26,13 @@ The following diagram shows a Trickle Graph, where the colour of a node indicate
 * **Graph**: Trickle allows you to connect a set of calls into a graph. Graphs in Trickle have the following characteristics:
  - They are [directed and acyclic](http://en.wikipedia.org/wiki/Directed_acyclic_graph).
  - They can have any number of input parameters - values that vary between executions, such as a query string to search for.
- - They have a single sink that returns the result of invoking the Graph. A sink in Trickle is a node whose output no other nodes need as parameters, and which no other nodes need to be executed after.
- - Edges are either parameter dependencies (in the diagram, the function in node 2 uses the result of node 1), or time dependencies (node 4 doesn't need the result of node 3, but needs to happen afterwards).
+ - They have a single sink that returns the result of invoking the Graph. A sink is a node that has no outgoing edges - in Trickle, this means no nodes depend on it, either for parameter inputs or sequentially.
+ - Edges are either parameter dependencies (in the diagram, the function in node 2 uses the result of node 1), or sequential dependencies (node 4 doesn't need the result of node 3, but needs to happen afterwards).
 * **Node**: there are three kinds of nodes in Trickle - inputs, inner nodes and the single sink node. 
  - Inputs are placeholders for values that can vary with each graph execution. Before executing a Graph, all its inputs need to have been bound to an explicit value or a Future for a value using the ```bind()``` method.
  - Inner nodes and the sink contain Functions that are executed with the parameters defined when connecting the node to the Graph. It is possible to execute the same exact Function in different Nodes in the same Graph.
- - Node parameters are bound using the ```with()``` method. A parameter is either an Input or a previously defined Graph.
- - Predecessors are defined using the ```after()``` method. A predecessor is a graph that needs to be completed before the Function in this node can be invoked. The difference between a predecessor and a parameter is that we don't care about the value of the predecessor, so it's not going to be passed to the function.
+ - Node parameters are bound using the ```with()``` method. A parameter is either an Input or the sink node of a previously defined Graph.
+ - Predecessors are defined using the ```after()``` method. A predecessor is sequential dependency; a node that needs to be completed before the Function in this node can be invoked. The difference between a predecessor and a parameter is that we don't care about the value of the predecessor, so it's not going to be passed to the function.
  - A fallback can be defined using the ```fallback()``` method. This fallback will get invoked in case of an exception and returns a future to a value to use instead.
  - Nodes can be assigned a name using the ```named()``` method. This is just for debugging your graph.
  - The sink node is special in that it defines the output of the Graph, and is also the node that downstream nodes get connected to when a dependency is established.
