@@ -46,7 +46,7 @@ At each step when building a Trickle Graph, you've got a complete graph, and you
 ```java
   Graph<T> g1 = Trickle.call(function1).with(INPUT_A);
   // g1 is a complete graph that can be run on its own
-  // connect node2 to the sink node of g1
+  // next, connect node2 to the sink node of g1
   Graph<T> g2 = Trickle.call(function2).with(INPUT_A, g1);
   // now g2 consists of three nodes: input A, node 1 and node 2.
   Graph<T> g3 = Trickle.call(function2).with(g1, INPUT_B);
@@ -55,7 +55,7 @@ At each step when building a Trickle Graph, you've got a complete graph, and you
   // g4 is the complete graph with all the nodes in the diagram.
 ```
 
-Note that the ```with()``` method takes either a name of an input parameter or a previously defined sub-graph. The latter case means that the new node depends on the output of the sink node of the previous sub-graph. 
+Note that the ```with()``` method takes either a name of an input parameter or a previously defined graph. The latter case means that the new node depends on the output of the sink node of the previous graph. 
 
 # Examples
 
