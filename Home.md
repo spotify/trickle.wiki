@@ -25,7 +25,7 @@ The following diagram shows a Trickle Graph, where the colour of a node indicate
 
 * **Graph**: Trickle allows you to connect a set of calls into a graph. Graphs in Trickle have the following characteristics:
  - They are [directed and acyclic](http://en.wikipedia.org/wiki/Directed_acyclic_graph).
- - They can have any number of input parameters.
+ - They can have any number of input parameters - values that vary between execution, such as a query string to search for.
  - They have a single sink that returns the result of invoking the Graph. A sink in Trickle is a node whose output no other nodes need as parameters, and which no other nodes need to be executed after.
  - Edges are either parameter dependencies (in the diagram, the function in node 2 uses the result of node 1), or time dependencies (node 4 doesn't need the result of node 3, but needs to happen afterwards).
 * **Node**: there are three kinds of nodes in Trickle - inputs, inner nodes and the single sink node. 
