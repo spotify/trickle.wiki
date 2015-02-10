@@ -57,6 +57,26 @@ At each step when building a Trickle Graph, you've got a complete graph, and you
 
 Note that the ```with()``` method takes either a name of an input parameter or a previously defined graph. The latter case means that the new node depends on the output of the sink node of the previous graph. 
 
+## What about cycles?
+
+The Trickle API makes cycles impossible by making all graph builders immutable, meaning that even this code (violating the API a bit) doesn't produce a cycle:
+
+```
+  Graph<String> g1 = Trickle.call(noArgsFunction);
+  
+  Graph<String> noCycle = ((ConfigurableGraph<String>) g1).after(g1);
+```
+
+The reason is that a new Graph node is created by the call to ```after```, so the above code results in a graph with the same shape as:
+
+```
+  Graph<String> g1 = Trickle.call(noArgsFunction);
+  
+  Graph<String> noCycle = Trickle.call(noArgsFunction).after(g1);
+```
+
+Note that the intention is that graph construction should be done outside of hot paths, as part of application setup and hence we can be a little more liberal with garbage creation.
+
 # Examples
 
 For examples, see [Examples.java](/spotify/trickle/blob/master/src/examples/java/com/spotify/trickle/example/Examples.java).
